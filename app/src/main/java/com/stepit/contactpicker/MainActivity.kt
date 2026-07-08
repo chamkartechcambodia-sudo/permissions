@@ -15,6 +15,20 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private val contactAdapter = ContactAdapter()
 
+    // ═══ TODO 2 ═════════════════════════════════════════════════
+    // Register an ActivityResultLauncher<String> here using
+    // ActivityResultContracts.RequestPermission().
+    // The callback receives a Boolean. Handle all three outcomes:
+    //   granted            → loadContacts()
+    //   denied, can re-ask → showRationaleDialog()
+    //   permanently denied → showPermanentlyDeniedSnackbar()
+    // HINT: inside this callback, how do you tell the last two apart?
+    //       (Think about what shouldShowRequestPermissionRationale()
+    //        returning FALSE must mean *here*.)
+    // ⚠️  This must be a PROPERTY of the Activity — not created
+    //     inside onClick. Why? (Worksheet question B2.)
+    // ════════════════════════════════════════════════════════════
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
@@ -25,6 +39,14 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun onLoadContactsClicked() {
+        // ═══ TODO 3 ═════════════════════════════════════════════
+        // Implement the standard flow with a when-expression:
+        //   1. Permission already granted?  → loadContacts()
+        //      HINT: ContextCompat.checkSelfPermission(...)
+        //   2. shouldShowRequestPermissionRationale(...) is true?
+        //      → showRationaleDialog()
+        //   3. else → launch the permission request (TODO 2)
+        // ════════════════════════════════════════════════════════
         Toast.makeText(this, "TODO 3 not implemented yet", Toast.LENGTH_SHORT).show()
     }
 
@@ -47,9 +69,19 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showPermanentlyDeniedSnackbar() {
+        // ═══ TODO 4 ═════════════════════════════════════════════
+        // 1. Show a Snackbar: "Contacts access is turned off in
+        //    Settings." with an action button "OPEN SETTINGS".
+        //    HINT: the strings are already in strings.xml —
+        //    R.string.denied_permanently, R.string.action_open_settings
+        // 2. The action calls openAppSettings() below — implement
+        //    it with Settings.ACTION_APPLICATION_DETAILS_SETTINGS
+        //    and a "package:" Uri for THIS app.
+        // ════════════════════════════════════════════════════════
     }
 
     private fun openAppSettings() {
+        // TODO 4 (part 2) — see above.
     }
 
     // Checkpoint 4: why is this needed? What happens without it?
