@@ -4,7 +4,6 @@ import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.View
-import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -40,7 +39,18 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun onLoadContactsClicked() {
-        Toast.makeText(this, "TODO 3 not implemented yet", Toast.LENGTH_SHORT).show()
+        when {
+            // 1. Already granted? Never cache this answer — the user can revoke it any time.
+            ContextCompat.checkSelfPermission(this, Manifest.permission.READ_CONTACTS) ==
+                PackageManager.PERMISSION_GRANTED -> loadContacts()
+
+            // 2. Denied once before, and we may ask again: explain first, then ask.
+            shouldShowRequestPermissionRationale(Manifest.permission.READ_CONTACTS) ->
+                showRationaleDialog()
+
+            // 3. Never asked before (or the OS will not show a dialog any more): just ask.
+            else -> contactsPermissionLauncher.launch(Manifest.permission.READ_CONTACTS)
+        }
     }
 
     private fun loadContacts() {
