@@ -1,0 +1,66 @@
+package com.stepit.contactpicker
+
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Bundle
+import android.view.View
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.stepit.contactpicker.databinding.ActivityMainBinding
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMainBinding
+    private val contactAdapter = ContactAdapter()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        binding.rvContacts.adapter = contactAdapter
+        binding.btnLoadContacts.setOnClickListener { onLoadContactsClicked() }
+    }
+
+    private fun onLoadContactsClicked() {
+        Toast.makeText(this, "TODO 3 not implemented yet", Toast.LENGTH_SHORT).show()
+    }
+
+    private fun loadContacts() {
+        val contacts = ContactRepository.getContacts(contentResolver)
+        contactAdapter.submitList(contacts)
+        binding.tvEmpty.visibility = if (contacts.isEmpty()) View.VISIBLE else View.GONE
+    }
+
+    private fun showRationaleDialog() {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.rationale_title)
+            .setMessage(R.string.rationale_message)
+            .setPositiveButton(R.string.rationale_continue) { _, _ ->
+                // Wire this up once the launcher exists (TODO 2):
+                // contactsPermissionLauncher.launch(Manifest.permission.READ_CONTACTS)
+            }
+            .setNegativeButton(R.string.rationale_not_now) { dialog, _ -> dialog.dismiss() }
+            .show()
+    }
+
+    private fun showPermanentlyDeniedSnackbar() {
+    }
+
+    private fun openAppSettings() {
+    }
+
+    // Checkpoint 4: why is this needed? What happens without it?
+    override fun onResume() {
+        super.onResume()
+        val granted = ContextCompat.checkSelfPermission(
+            this, Manifest.permission.READ_CONTACTS
+        ) == PackageManager.PERMISSION_GRANTED
+
+        if (granted && contactAdapter.currentList.isEmpty()) {
+            loadContacts()
+        }
+    }
+}

@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Contact Picker</string>
+
+    <string name="load_contacts">Load contacts</string>
+    <string name="empty_state">No contacts loaded yet.\nTap the button above.</string>
+    <string name="contact_no_number">No phone number</string>
+
+    <!-- Rationale copy: benefit first, then the action, then a graceful way out. -->
+    <string name="rationale_title">See your contacts in one tap</string>
+    <string name="rationale_message">Contact Picker lists the people already saved on this phone. Allow contacts access so the app can read that list — nothing is uploaded or changed.</string>
+    <string name="rationale_continue">Continue</string>
+    <string name="rationale_not_now">Not now</string>
+
+    <string name="denied_permanently">Contacts access is turned off in Settings.</string>
+    <string name="action_open_settings">OPEN SETTINGS</string>
+</resources>
