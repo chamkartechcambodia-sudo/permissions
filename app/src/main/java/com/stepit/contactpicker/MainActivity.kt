@@ -5,6 +5,7 @@ import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -14,6 +15,20 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private val contactAdapter = ContactAdapter()
+
+    // Registered once, while the Activity is being created. Android may destroy and
+    // recreate this Activity while the system permission dialog is on screen, so the
+    // launcher must already exist by the time the result comes back.
+    private val contactsPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        when {
+            isGranted -> loadContacts()
+            shouldShowRequestPermissionRationale(Manifest.permission.READ_CONTACTS) ->
+                showRationaleDialog()
+            else -> showPermanentlyDeniedSnackbar()
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,8 +54,7 @@ class MainActivity : AppCompatActivity() {
             .setTitle(R.string.rationale_title)
             .setMessage(R.string.rationale_message)
             .setPositiveButton(R.string.rationale_continue) { _, _ ->
-                // Wire this up once the launcher exists (TODO 2):
-                // contactsPermissionLauncher.launch(Manifest.permission.READ_CONTACTS)
+                contactsPermissionLauncher.launch(Manifest.permission.READ_CONTACTS)
             }
             .setNegativeButton(R.string.rationale_not_now) { dialog, _ -> dialog.dismiss() }
             .show()
