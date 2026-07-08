@@ -1,13 +1,17 @@
 package com.stepit.contactpicker
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
 import com.stepit.contactpicker.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
@@ -71,9 +75,17 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showPermanentlyDeniedSnackbar() {
+        Snackbar.make(binding.root, R.string.denied_permanently, Snackbar.LENGTH_LONG)
+            .setAction(R.string.action_open_settings) { openAppSettings() }
+            .show()
     }
 
     private fun openAppSettings() {
+        val intent = Intent(
+            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+            Uri.fromParts("package", packageName, null)
+        )
+        startActivity(intent)
     }
 
     // Checkpoint 4: why is this needed? What happens without it?
